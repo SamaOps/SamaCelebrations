@@ -89,18 +89,11 @@ function MemoryJarPage() {
             className="rounded-full border border-input bg-white px-4 py-2 text-xs font-medium text-foreground outline-hidden focus:border-primary"
           >
             <option value="">Choose a teammate…</option>
-            {sortedTeammates.map((person) => {
-              const count = notes.filter(
-                (n) =>
-                  n.recipient_name.trim().toLowerCase() ===
-                  person.name.trim().toLowerCase(),
-              ).length
-              return (
-                <option key={person.id} value={person.name}>
-                  {person.name} ({count})
-                </option>
-              )
-            })}
+            {sortedTeammates.map((person) => (
+              <option key={person.id} value={person.name}>
+                {person.name}
+              </option>
+            ))}
           </select>
         </div>
 
