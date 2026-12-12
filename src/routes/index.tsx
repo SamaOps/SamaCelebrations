@@ -3,6 +3,7 @@ import { useSuspenseQuery } from '@tanstack/react-query'
 import { Link, createFileRoute } from '@tanstack/react-router'
 import { Plus } from 'lucide-react'
 import { AddBirthdayModal } from '@/components/AddBirthdayModal'
+import { CelebrationCard } from '@/components/CelebrationCard'
 import { MemoryJarWidget } from '@/components/MemoryJarWidget'
 import { TeammateCard } from '@/components/TeammateCard'
 import { TeammateWishesModal } from '@/components/TeammateWishesModal'
@@ -15,7 +16,6 @@ import {
   birthdaysQuery,
   celebrationsQuery,
   memoryNotesQuery,
-  themeCardBg,
 } from '@/lib/queries'
 
 export const Route = createFileRoute('/')({
@@ -208,20 +208,7 @@ function ThisMonthPage() {
         ) : (
           <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
             {celebrations.slice(0, 2).map((item) => (
-              <article
-                key={item.id}
-                className={`rounded-2xl p-6 transition hover:shadow-soft ${themeCardBg(item.theme_color)}`}
-              >
-                <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-                  {item.celebration_date}
-                </p>
-                <h3 className="mt-2 font-display text-xl font-medium leading-snug text-foreground">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-foreground/80">
-                  {item.description}
-                </p>
-              </article>
+              <CelebrationCard key={item.id} item={item} />
             ))}
           </div>
         )}

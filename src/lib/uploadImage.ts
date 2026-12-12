@@ -68,7 +68,7 @@ function blobToDataUrl(blob: Blob): Promise<string> {
  */
 export async function uploadCelebrationImage(
   file: File,
-  folder: 'avatars' | 'memories',
+  folder: 'avatars' | 'memories' | 'celebrations',
 ): Promise<string> {
   const compressed = await compressImageToBlob(file)
   const filePath = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`

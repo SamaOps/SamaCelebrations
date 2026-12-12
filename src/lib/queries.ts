@@ -36,7 +36,7 @@ export const celebrationsQuery = queryOptions({
     const { data, error } = await supabase
       .from('celebrations')
       .select(
-        'id,celebration_date,title,description,theme_color,image_url,created_at',
+        'id,celebration_date,title,description,theme_color,image_url,image_urls,created_at',
       )
       .order('created_at', { ascending: false })
     if (error) throw new Error('Could not load celebrations')

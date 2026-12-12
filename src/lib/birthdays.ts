@@ -28,6 +28,7 @@ export interface CelebrationItem {
   description: string
   theme_color: 'sage' | 'blush' | 'cream' | string
   image_url?: string
+  image_urls?: string[]
   created_at?: string
 }
 
