@@ -229,6 +229,11 @@ function ThisMonthPage() {
 
       {/* Editorial Quote Footer */}
       <footer className="border-t border-border/70 pt-10 pb-4 text-center">
+        <img
+          src="/sama-icon.png"
+          alt="Sama emblem"
+          className="mx-auto mb-3 h-8 w-8 object-contain opacity-80 mix-blend-multiply"
+        />
         <p className="font-display text-2xl italic text-foreground sm:text-3xl">
           &ldquo;The little things make us, us.&rdquo;
         </p>
