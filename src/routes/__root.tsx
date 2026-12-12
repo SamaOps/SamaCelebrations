@@ -83,21 +83,16 @@ function RootComponent() {
           {/* Left Sidebar */}
           <aside className="flex shrink-0 flex-col justify-between border-b border-border bg-sidebar px-5 py-6 md:sticky md:top-0 md:h-screen md:w-60 md:border-r md:border-b-0">
             <div>
-              <div className="px-2">
+              <div className="px-3">
                 <Link to="/" className="block">
-                  <img
-                    src="/sama-logo.png"
-                    alt="Sama Digital Foundation"
-                    className="h-8 w-auto object-contain mix-blend-multiply"
-                  />
-                  <p className="mt-2.5 font-display text-xl font-semibold tracking-tight text-foreground">
+                  <p className="font-display text-[22px] leading-none font-semibold tracking-tight text-foreground">
                     Celebration{' '}
                     <span className="italic text-primary">Board</span>
                   </p>
+                  <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                    Sama Digital Foundation
+                  </p>
                 </Link>
-                <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">
-                  Sama Digital Foundation
-                </p>
               </div>
 
               <nav
