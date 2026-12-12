@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { createPortal } from 'react-dom'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useServerFn } from '@tanstack/react-start'
 import { Heart, Sparkles, X } from 'lucide-react'
@@ -68,7 +69,7 @@ export function TeammateWishesModal({
     },
   })
 
-  if (!person) return null
+  if (!person || typeof document === 'undefined') return null
 
   const handleAiDraft = async () => {
     setIsDrafting(true)
@@ -99,7 +100,7 @@ export function TeammateWishesModal({
     addWishMutation.mutate()
   }
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-xs"
       role="dialog"
@@ -288,6 +289,7 @@ export function TeammateWishesModal({
           )}
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }

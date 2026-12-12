@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react'
+import { createPortal } from 'react-dom'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { X } from 'lucide-react'
 import { supabase } from '@/integrations/supabase/client'
@@ -59,7 +60,7 @@ export function AddBirthdayModal({
     },
   })
 
-  if (!open) return null
+  if (!open || typeof document === 'undefined') return null
 
   const handleFileChange = async (file: File | undefined) => {
     if (!file) return
@@ -88,7 +89,7 @@ export function AddBirthdayModal({
   const inputClass =
     'mt-1 w-full rounded-xl border border-input bg-white px-3.5 py-2 text-sm text-foreground outline-hidden focus:border-primary focus:ring-2 focus:ring-ring'
 
-  return (
+  return createPortal(
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/35 p-4 backdrop-blur-xs"
       role="dialog"
@@ -232,6 +233,7 @@ export function AddBirthdayModal({
           </div>
         </form>
       </div>
-    </div>
+    </div>,
+    document.body,
   )
 }
