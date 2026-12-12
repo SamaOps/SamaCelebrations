@@ -29,7 +29,9 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       },
     ],
     links: [
-      { rel: 'icon', type: 'image/png', href: '/sama-icon.png' },
+      { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg?v=2' },
+      { rel: 'icon', type: 'image/png', href: '/sama-icon.png?v=2' },
+      { rel: 'apple-touch-icon', href: '/sama-icon.png?v=2' },
       { rel: 'stylesheet', href: appCss },
       { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
       {
@@ -85,11 +87,11 @@ function RootComponent() {
             <div>
               <div className="px-3">
                 <Link to="/" className="block">
-                  <p className="font-display text-[22px] leading-none font-semibold tracking-tight text-foreground">
+                  <p className="whitespace-nowrap font-display text-[19px] leading-none font-semibold tracking-tight text-foreground">
                     Celebration{' '}
                     <span className="italic text-primary">Board</span>
                   </p>
-                  <p className="mt-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  <p className="mt-1.5 whitespace-nowrap text-[9.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     Sama Digital Foundation
                   </p>
                 </Link>
