@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+
+  --color-background: #faf7f2;
+  --color-sidebar: #f5f0e8;
+  --color-foreground: #2b2420;
+  --color-card: #ffffff;
+  --color-card-foreground: #2b2420;
+
+  --color-primary: #a96d57;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #f3e9e2;
+  --color-secondary-foreground: #7a4b3a;
+
+  --color-accent: #dce7db;
+  --color-accent-foreground: #2f3e2e;
+
+  --color-muted: #f2ece3;
+  --color-muted-foreground: #7a6b63;
+
+  --color-destructive: #c94a4a;
+  --color-border: #eae2d7;
+  --color-input: #e2d8cb;
+  --color-ring: rgba(169, 109, 87, 0.3);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.paper-dots {
+  background-color: #faf7f2;
+  background-image: radial-gradient(#e5ddd1 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.shadow-soft {
+  box-shadow: 0 8px 28px -12px rgba(43, 36, 32, 0.12);
+}
+
+@keyframes notePop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-note-pop {
+  animation: notePop 0.25s ease-out forwards;
+}
