@@ -11,6 +11,7 @@ import {
 } from '@/lib/birthdays'
 import { popConfetti } from '@/lib/confetti'
 import { draftBirthdayGreeting } from '@/lib/greetings.functions'
+import { uploadCelebrationImage } from '@/lib/uploadImage'
 
 interface MemoryJarWidgetProps {
   birthdays: Birthday[]
@@ -39,6 +40,7 @@ export function MemoryJarWidget({
   const [authorName, setAuthorName] = useState('')
   const [isAnonymous, setIsAnonymous] = useState(false)
   const [photoUrl, setPhotoUrl] = useState('')
+  const [isUploadingPhoto, setIsUploadingPhoto] = useState(false)
   const [isDrafting, setIsDrafting] = useState(false)
   const [errorMsg, setErrorMsg] = useState('')
   const [activeNote, setActiveNote] = useState<MemoryNote | null>(null)
@@ -111,15 +113,18 @@ export function MemoryJarWidget({
     }
   }
 
-  const handlePhotoUpload = (file: File | undefined) => {
+  const handlePhotoUpload = async (file: File | undefined) => {
     if (!file) return
-    const reader = new FileReader()
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setPhotoUrl(reader.result)
-      }
+    setIsUploadingPhoto(true)
+    setErrorMsg('')
+    try {
+      const url = await uploadCelebrationImage(file, 'memories')
+      setPhotoUrl(url)
+    } catch {
+      setErrorMsg('Could not process photo. Please try another image.')
+    } finally {
+      setIsUploadingPhoto(false)
     }
-    reader.readAsDataURL(file)
   }
 
   const handleSubmit = (e: FormEvent) => {
@@ -276,12 +281,14 @@ export function MemoryJarWidget({
               <div className="flex items-center gap-4 pt-1">
                 <button
                   type="submit"
-                  disabled={dropMutation.isPending}
+                  disabled={dropMutation.isPending || isUploadingPhoto}
                   className="rounded-full bg-primary px-5 py-2 text-xs font-semibold text-primary-foreground transition hover:opacity-90 disabled:opacity-60 cursor-pointer"
                 >
-                  {dropMutation.isPending
-                    ? 'Dropping…'
-                    : 'Drop it in the jar ♡'}
+                  {isUploadingPhoto
+                    ? 'Uploading photo…'
+                    : dropMutation.isPending
+                      ? 'Dropping…'
+                      : 'Drop it in the jar ♡'}
                 </button>
                 <button
                   type="button"

@@ -1,8 +1,9 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { Cake, Camera } from 'lucide-react'
+import { Cake, Camera, Loader2 } from 'lucide-react'
 import { supabase } from '@/integrations/supabase/client'
+import { uploadCelebrationImage } from '@/lib/uploadImage'
 import {
   type Birthday,
   FULL_MONTHS,
@@ -28,12 +29,13 @@ export function TeammateCard({
 }: TeammateCardProps) {
   const qc = useQueryClient()
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const [isUploading, setIsUploading] = useState(false)
 
   const photoMutation = useMutation({
-    mutationFn: async (photoDataUrl: string) => {
+    mutationFn: async (photoUrl: string) => {
       const { error } = await supabase
         .from('birthdays')
-        .update({ photo_url: photoDataUrl })
+        .update({ photo_url: photoUrl })
         .eq('id', person.id)
       if (error) throw new Error(error.message)
     },
@@ -42,15 +44,15 @@ export function TeammateCard({
     },
   })
 
-  const handlePhotoUpload = (file: File | undefined) => {
+  const handlePhotoUpload = async (file: File | undefined) => {
     if (!file) return
-    const reader = new FileReader()
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        photoMutation.mutate(reader.result)
-      }
+    setIsUploading(true)
+    try {
+      const publicUrl = await uploadCelebrationImage(file, 'avatars')
+      await photoMutation.mutateAsync(publicUrl)
+    } finally {
+      setIsUploading(false)
     }
-    reader.readAsDataURL(file)
   }
 
   return (
@@ -85,12 +87,17 @@ export function TeammateCard({
         />
         <button
           type="button"
+          disabled={isUploading}
           onClick={() => fileInputRef.current?.click()}
           title="Upload or change photo"
           aria-label={`Upload photo for ${person.name}`}
-          className="absolute right-2 bottom-2 flex h-7 w-7 items-center justify-center rounded-full bg-white/85 text-foreground shadow-xs backdrop-blur-xs transition hover:bg-white cursor-pointer"
+          className="absolute right-2 bottom-2 flex h-7 w-7 items-center justify-center rounded-full bg-white/85 text-foreground shadow-xs backdrop-blur-xs transition hover:bg-white disabled:opacity-70 cursor-pointer"
         >
-          <Camera className="h-3.5 w-3.5" aria-hidden="true" />
+          {isUploading ? (
+            <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+          ) : (
+            <Camera className="h-3.5 w-3.5" aria-hidden="true" />
+          )}
         </button>
 
         {isToday && (

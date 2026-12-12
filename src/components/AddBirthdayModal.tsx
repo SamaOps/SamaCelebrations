@@ -4,6 +4,7 @@ import { X } from 'lucide-react'
 import { supabase } from '@/integrations/supabase/client'
 import { popConfetti } from '@/lib/confetti'
 import { FULL_MONTHS, getDaysInMonth } from '@/lib/birthdays'
+import { uploadCelebrationImage } from '@/lib/uploadImage'
 
 interface AddBirthdayModalProps {
   open: boolean
@@ -24,6 +25,7 @@ export function AddBirthdayModal({
   const [joinedSince, setJoinedSince] = useState('')
   const [wishNote, setWishNote] = useState('')
   const [photoUrl, setPhotoUrl] = useState('')
+  const [isUploadingPhoto, setIsUploadingPhoto] = useState(false)
   const [errorMsg, setErrorMsg] = useState('')
 
   const maxDay = getDaysInMonth(month)
@@ -59,15 +61,18 @@ export function AddBirthdayModal({
 
   if (!open) return null
 
-  const handleFileChange = (file: File | undefined) => {
+  const handleFileChange = async (file: File | undefined) => {
     if (!file) return
-    const reader = new FileReader()
-    reader.onload = () => {
-      if (typeof reader.result === 'string') {
-        setPhotoUrl(reader.result)
-      }
+    setIsUploadingPhoto(true)
+    setErrorMsg('')
+    try {
+      const url = await uploadCelebrationImage(file, 'avatars')
+      setPhotoUrl(url)
+    } catch {
+      setErrorMsg('Could not process photo. Please try another image.')
+    } finally {
+      setIsUploadingPhoto(false)
     }
-    reader.readAsDataURL(file)
   }
 
   const handleSubmit = (e: FormEvent) => {
@@ -215,10 +220,14 @@ export function AddBirthdayModal({
             </button>
             <button
               type="submit"
-              disabled={addMutation.isPending}
+              disabled={addMutation.isPending || isUploadingPhoto}
               className="rounded-full bg-primary px-5 py-2 text-sm font-semibold text-primary-foreground transition hover:opacity-90 disabled:opacity-60 cursor-pointer"
             >
-              {addMutation.isPending ? 'Saving…' : 'Add to board'}
+              {isUploadingPhoto
+                ? 'Uploading photo…'
+                : addMutation.isPending
+                  ? 'Saving…'
+                  : 'Add to board'}
             </button>
           </div>
         </form>
