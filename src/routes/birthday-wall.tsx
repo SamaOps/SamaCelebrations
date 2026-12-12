@@ -110,7 +110,7 @@ function BirthdayWallPage() {
           </p>
         </div>
       ) : (
-        <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-7 grid grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-4">
           {wallPeople.map((person) => {
             const count = memoryNotes.filter(
               (n) =>

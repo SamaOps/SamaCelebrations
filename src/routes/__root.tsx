@@ -1,15 +1,21 @@
-import { useState } from 'react'
-import type { QueryClient } from '@tanstack/react-query'
+import { useEffect, useState } from 'react'
+import { useQueryClient, type QueryClient } from '@tanstack/react-query'
 import {
   HeadContent,
   Link,
   Outlet,
   Scripts,
   createRootRouteWithContext,
+  useRouterState,
   type ErrorComponentProps,
 } from '@tanstack/react-router'
 import { Archive, Cake, Home, Plus, Sparkles } from 'lucide-react'
 import { AddBirthdayModal } from '@/components/AddBirthdayModal'
+import {
+  birthdaysQuery,
+  celebrationsQuery,
+  memoryNotesQuery,
+} from '@/lib/queries'
 import appCss from '../styles/app.css?url'
 
 export interface RouterContext {
@@ -52,6 +58,15 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 
 function RootComponent() {
   const [addModalOpen, setAddModalOpen] = useState(false)
+  const queryClient = useQueryClient()
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
+
+  // Warm all tab data in the background once so switching pages is instant
+  useEffect(() => {
+    void queryClient.prefetchQuery(birthdaysQuery)
+    void queryClient.prefetchQuery(memoryNotesQuery)
+    void queryClient.prefetchQuery(celebrationsQuery)
+  }, [queryClient])
 
   const navItems = [
     { to: '/' as const, label: 'This Month', icon: Home, exact: true },
@@ -82,24 +97,33 @@ function RootComponent() {
       </head>
       <body className="min-h-screen bg-background text-foreground antialiased selection:bg-[#f2dfd8] selection:text-[#2b2420]">
         <div className="flex min-h-screen flex-col md:flex-row bg-background">
-          {/* Left Sidebar */}
-          <aside className="flex shrink-0 flex-col justify-between border-b border-border bg-sidebar px-5 py-6 md:sticky md:top-0 md:h-screen md:w-60 md:border-r md:border-b-0">
+          {/* Left Sidebar / Mobile Top Nav */}
+          <aside className="sticky top-0 z-30 flex shrink-0 flex-col justify-between border-b border-border bg-sidebar/95 px-4 py-3.5 backdrop-blur-xs md:h-screen md:w-60 md:border-r md:border-b-0 md:bg-sidebar md:px-5 md:py-6">
             <div>
-              <div className="px-3">
+              <div className="flex items-center justify-between px-1 md:block md:px-3">
                 <Link to="/" className="block">
                   <p className="whitespace-nowrap font-display text-[19px] leading-none font-semibold tracking-tight text-foreground">
                     Celebration{' '}
                     <span className="italic text-primary">Board</span>
                   </p>
-                  <p className="mt-1.5 whitespace-nowrap text-[9.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+                  <p className="mt-1 whitespace-nowrap text-[9.5px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     Sama Digital Foundation
                   </p>
                 </Link>
+
+                <button
+                  type="button"
+                  onClick={() => setAddModalOpen(true)}
+                  className="inline-flex items-center gap-1 rounded-full border border-input bg-white px-3 py-1.5 text-xs font-semibold text-foreground md:hidden cursor-pointer"
+                >
+                  <Plus className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                  Add
+                </button>
               </div>
 
               <nav
                 aria-label="Celebration Board sections"
-                className="mt-6 flex gap-1 overflow-x-auto md:mt-8 md:flex-col"
+                className="mt-3 flex gap-1.5 overflow-x-auto pb-0.5 md:mt-8 md:flex-col md:gap-1 md:pb-0"
               >
                 {navItems.map((item) => {
                   const Icon = item.icon
@@ -107,6 +131,7 @@ function RootComponent() {
                     <Link
                       key={item.to}
                       to={item.to}
+                      preload="intent"
                       activeOptions={{ exact: item.exact }}
                       activeProps={{
                         className:
@@ -116,7 +141,7 @@ function RootComponent() {
                         className:
                           'font-medium text-muted-foreground hover:bg-[#efe8df] hover:text-foreground',
                       }}
-                      className="flex shrink-0 items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm transition"
+                      className="flex shrink-0 items-center gap-2 rounded-xl px-3 py-2 text-xs transition md:gap-2.5 md:py-2.5 md:text-sm"
                     >
                       <Icon className="h-4 w-4" aria-hidden="true" />
                       <span>{item.label}</span>
@@ -142,8 +167,8 @@ function RootComponent() {
           </aside>
 
           {/* Main Content */}
-          <main className="flex-1 paper-dots px-6 py-8 sm:px-10 lg:px-14 lg:py-12">
-            <div className="mx-auto max-w-5xl">
+          <main className="flex-1 paper-dots px-4 py-6 sm:px-8 lg:px-14 lg:py-12">
+            <div key={pathname} className="mx-auto max-w-5xl animate-page-fade">
               <Outlet />
             </div>
           </main>

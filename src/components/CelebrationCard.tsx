@@ -19,6 +19,8 @@ export function CelebrationCard({ item }: { item: CelebrationItem }) {
           <img
             src={photos[0]}
             alt={item.title}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover"
           />
         </div>
@@ -63,6 +65,8 @@ export function CelebrationCard({ item }: { item: CelebrationItem }) {
                   <img
                     src={url}
                     alt={`${item.title} photo ${idx + 1}`}
+                    loading="lazy"
+                    decoding="async"
                     className={`object-cover ${
                       photos.length === 2 ? 'h-40 w-44 sm:w-48' : 'h-36 w-32 sm:w-36'
                     }`}
